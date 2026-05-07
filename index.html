@@ -1,0 +1,324 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sistema Solar</title>
+
+  <style>
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: radial-gradient(circle, #050816, #000000);
+      overflow: hidden;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: Arial, sans-serif;
+      position: relative;
+    }
+
+    .stars {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      background-image:
+        radial-gradient(white 1px, transparent 1px),
+        radial-gradient(white 1px, transparent 1px);
+      background-size: 100px 100px;
+      background-position: 0 0, 50px 50px;
+      opacity: 0.4;
+      z-index: -1;
+    }
+
+    .solar-system {
+      position: relative;
+      width: 900px;
+      height: 900px;
+    }
+
+    .sun {
+      position: absolute;
+      width: 120px;
+      height: 120px;
+      background: radial-gradient(circle, #ffd000, #ff7b00);
+      border-radius: 50%;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      box-shadow: 0 0 60px #ffae00;
+    }
+
+    .orbit {
+      position: absolute;
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 50%;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      animation: rotate linear infinite;
+    }
+
+    .planet {
+      position: absolute;
+      border-radius: 50%;
+      top: 50%;
+      transform: translateY(-50%);
+    }
+
+    .mercury-orbit {
+      width: 180px;
+      height: 180px;
+      animation-duration: 6s;
+    }
+
+    .venus-orbit {
+      width: 250px;
+      height: 250px;
+      animation-duration: 10s;
+    }
+
+    .earth-orbit {
+      width: 340px;
+      height: 340px;
+      animation-duration: 14s;
+    }
+
+    .mars-orbit {
+      width: 430px;
+      height: 430px;
+      animation-duration: 18s;
+    }
+
+    .jupiter-orbit {
+      width: 560px;
+      height: 560px;
+      animation-duration: 24s;
+    }
+
+    .saturn-orbit {
+      width: 700px;
+      height: 700px;
+      animation-duration: 30s;
+    }
+
+    .mercury {
+      width: 14px;
+      height: 14px;
+      background: gray;
+      left: -7px;
+    }
+
+    .venus {
+      width: 22px;
+      height: 22px;
+      background: #d8a95d;
+      left: -11px;
+    }
+
+    .earth {
+      width: 24px;
+      height: 24px;
+      background: #2d7cff;
+      left: -12px;
+    }
+
+    .mars {
+      width: 18px;
+      height: 18px;
+      background: #ff5c33;
+      left: -9px;
+    }
+
+    .jupiter {
+      width: 48px;
+      height: 48px;
+      background: #d9a066;
+      left: -24px;
+    }
+
+    .saturn {
+      width: 42px;
+      height: 42px;
+      background: #f0d38a;
+      left: -21px;
+    }
+
+    .saturn::after {
+      content: "";
+      position: absolute;
+      width: 70px;
+      height: 12px;
+      border: 2px solid rgba(255,255,255,0.6);
+      border-radius: 50%;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) rotate(20deg);
+    }
+
+    @keyframes rotate {
+      from {
+        transform: translate(-50%, -50%) rotate(0deg);
+      }
+
+      to {
+        transform: translate(-50%, -50%) rotate(360deg);
+      }
+    }
+
+    .music-player {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      display: flex;
+      gap: 10px;
+      z-index: 999;
+    }
+
+    .music-player button {
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.3);
+      color: white;
+      padding: 12px 18px;
+      border-radius: 12px;
+      cursor: pointer;
+    backdrop-filter: blur(10px);
+      transition: 0.3s;
+      font-size: 16px;
+    }
+
+    .music-player button:hover {
+      background: rgba(255,255,255,0.25);
+      transform: scale(1.05);
+    }
+
+    @media (max-width: 900px) {
+
+      .solar-system {
+        width: 95vw;
+        height: 95vw;
+      }
+
+      .sun {
+        width: 70px;
+        height: 70px;
+      }
+
+      .mercury-orbit {
+        width: 18%;
+        height: 18%;
+      }
+
+      .venus-orbit {
+        width: 28%;
+        height: 28%;
+      }
+
+      .earth-orbit {
+        width: 38%;
+        height: 38%;
+      }
+
+      .mars-orbit {
+        width: 48%;
+        height: 48%;
+      }
+
+      .jupiter-orbit {
+        width: 62%;
+        height: 62%;
+      }
+
+      .saturn-orbit {
+        width: 78%;
+        height: 78%;
+      }
+
+      .planet {
+        transform: scale(0.8);
+      }
+
+      .music-player {
+        bottom: 10px;
+        right: 10px;
+      }
+
+      .music-player button {
+        padding: 10px 14px;
+        font-size: 14px;
+      }
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <div class="stars"></div>
+
+  <div class="solar-system">
+
+    <div class="sun"></div>
+
+    <div class="orbit mercury-orbit">
+      <div class="planet mercury"></div>
+    </div>
+
+    <div class="orbit venus-orbit">
+      <div class="planet venus"></div>
+    </div>
+
+    <div class="orbit earth-orbit">
+      <div class="planet earth"></div>
+    </div>
+
+    <div class="orbit mars-orbit">
+      <div class="planet mars"></div>
+    </div>
+
+    <div class="orbit jupiter-orbit">
+      <div class="planet jupiter"></div>
+    </div>
+
+    <div class="orbit saturn-orbit">
+      <div class="planet saturn"></div>
+    </div>
+
+  </div>
+
+  <!-- PLAYER DE MÚSICA -->
+
+  <div class="music-player">
+    <button onclick="playMusic()">▶ Play</button>
+    <button onclick="pauseMusic()">⏸ Pause</button>
+  </div>
+
+  
+
+  <audio id="bg-music" loop>
+    <source src="song/TEMPOREX - Numbers.mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+
+    const music = document.getElementById('bg-music');
+
+    function playMusic() {
+      music.play();
+    }
+
+    function pauseMusic() {
+      music.pause();
+    }
+
+  </script>
+
+</body>
+</html>
